@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de Orçamento</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            /* Alterado para ser responsivo */
+            width: 100%;
+            max-width: 21cm; /* Mantém o limite de A4 */
+            min-height: 29.7cm;
+            margin: 0; /* Começa sem margem em mobile */
+            padding: 15px; /* Padding menor para mobile */
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .header .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #444;
+            /* Substitua este div por sua tag <img> */
+            width: 150px;
+            height: 50px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0; /* Impede que o logo encolha */
+        }
+        .header .company-info {
+            text-align: right;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .title-section h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .title-section .date {
+            font-size: 14px;
+        }
+        .client-info {
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        .client-info table {
+            width: 100%; /* Alterado para 100% */
+            border-collapse: collapse;
+        }
+        .client-info td {
+            padding: 4px 0;
+        }
+        .client-info td:first-child {
+            font-weight: bold;
+            width: 120px;
+        }
+        .intro-text {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .validity {
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 14px;
+            padding: 5px;
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+        }
+        .section-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .client-data table {
+            width: 100%;
+            font-size: 12px;
+            border-collapse: collapse;
+        }
+        .client-data td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        .client-data td:nth-child(odd) {
+            font-weight: bold;
+            width: 15%;
+            background-color: #fdfdfd;
+        }
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .services-table th, .services-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .services-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .services-table .text-right {
+            text-align: right;
+        }
+        .services-table .total-row td {
+            font-weight: bold;
+            font-size: 16px;
+            background-color: #f9f9f9;
+        }
+        /* Ajuste para o tfoot (rodapé da tabela) */
+        .services-table tfoot .total-row td {
+            border-top: 2px solid #aaa; /* Linha mais grossa acima do total */
+        }
+        
+        .summary-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .summary-section > div {
+            width: 48%;
+        }
+        .totals-table, .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .totals-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        .totals-table td:first-child {
+            font-weight: bold;
+        }
+        .totals-table .grand-total {
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #f2f2f2;
+        }
+        .payment-table th, .payment-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .payment-table th {
+            background-color: #f2f2f2;
+        }
+        .observations {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .terms {
+            font-size: 12px;
+            color: #555;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            line-height: 1.6;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            font-size: 14px;
+        }
+        footer .signature {
+            margin-top: 40px;
+            border-top: 1px solid #000;
+            width: 250px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 5px;
+        }
+
+        /* [contenteditable] torna o campo clicável para edição */
+        [contenteditable="true"] {
+            background-color: #fff9e1;
+            padding: 2px 4px;
+            border-radius: 3px;
+            outline: 1px dashed #fdbd3d;
+            cursor: text;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* --- NOVOS ESTILOS PARA BOTÕES DE SERVIÇO --- */
+        .service-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+        .service-controls button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #28a745; /* Verde para adicionar */
+            color: white;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .service-controls button.remove-btn {
+            background-color: #dc3545; /* Vermelho para remover */
+        }
+        /* --- FIM DOS NOVOS ESTILOS --- */
+        
+        /* --- NOVA CLASSE PARA TABELAS RESPONSIVAS --- */
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            margin-bottom: 15px;
+            -webkit-overflow-scrolling: touch; /* Melhora a rolagem em iOS */
+        }
+
+
+        /* --- SEÇÃO DE IMPRESSÃO ATUALIZADA --- */
+        
+        /* Define o tamanho da página e remove as margens do navegador */
+        @page {
+            size: A4;
+            margin: 0; 
+        }
+
+        @media print {
+            body {
+                background-color: #fff;
+            }
+            .container {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 2cm; /* Retorna o padding A4 na impressão */
+                box-shadow: none;
+                border: none;
+            }
+            [contenteditable="true"] {
+                background-color: transparent;
+                padding: 0;
+                border-radius: 0;
+                outline: none;
+            }
+            .print-button,
+            .service-controls { /* Esconde os botões de controle na impressão */
+                display: none;
+            }
+            .table-responsive-wrapper {
+                overflow-x: visible; /* Remove a rolagem na impressão */
+            }
+        }
+
+        /* --- NOVAS REGRAS RESPONSIVAS (MOBILE) --- */
+        @media screen and (max-width: 767px) {
+            .container {
+                min-height: 0; /* Remove altura mínima em mobile */
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header .logo {
+                margin-bottom: 15px;
+            }
+            .header .company-info {
+                text-align: left;
+            }
+            .title-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .title-section .date {
+                margin-top: 10px;
+            }
+            .summary-section {
+                flex-direction: column;
+            }
+            .summary-section > div {
+                width: 100%;
+            }
+            .summary-section > div:first-child {
+                margin-bottom: 15px;
+            }
+            .print-button {
+                position: static; /* Botão deixa de flutuar */
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            .service-controls {
+                justify-content: space-between;
+            }
+            .service-controls button {
+                width: 49%; /* Botões ocupam metade da tela */
+                margin: 0;
+            }
+            .client-info table {
+                width: 100%;
+            }
+        }
+
+        /* --- REGRAS PARA DESKTOP (RESTAURA O LAYOUT A4) --- */
+        @media screen and (min-width: 768px) {
+            .container {
+                margin: 20px auto;
+                padding: 2cm; /* Padding A4 em telas maiores */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Botão de imprimir movido para o topo do container -->
+    <div class="container">
+        
+        <button class="print-button" onclick="window.print()">Imprimir Orçamento</button>
+
+        <header class="header">
+               <img src="img/logo.png" width="200px" alt="logo">
+            <div class="company-info">
+                <strong><span contenteditable="true">RORATO TRANSFER</span></strong><br>
+                CNPJ: <span contenteditable="true">[SEU CNPJ]</span><br>
+                <span contenteditable="true">[Seu Endereço, Número - Bairro]</span><br>
+                <span contenteditable="true">[Sua Cidade/UF CEP]</span><br>
+                <span contenteditable="true">[Seus Telefones]</span><br>
+                <span contenteditable="true">[Seu E-mail]</span><br>
+                <span contenteditable="true">[Seu Website]</span>
+            </div>
+        </header>
+
+        <section class="title-section">
+            <h1>ORÇAMENTO N° <span contenteditable="true">[47]</span></h1>
+            <div class="date"><span contenteditable="true">[21/10/2025]</span></div>
+        </section>
+
+        <section class="client-info">
+            <table>
+                <tr>
+                    <td>Vendedor:</td>
+                    <td><span contenteditable="true">[SEU NOME]</span></td>
+                </tr>
+                <tr>
+                    <td>Aos cuidados de:</td>
+                    <td><strong><span contenteditable="true">[NOME DO CLIENTE]</span></strong></td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="intro-text">
+            Olá! Seja muito bem-vindo à <span contenteditable="true">[SUA EMPRESA]</span>!<br>
+            É uma alegria para nós atender você com excelência, pontualidade e conforto.
+            Estamos à disposição para tornar sua viagem mais tranquila, segura e agradável.
+            Confira abaixo os detalhes do seu orçamento.
+        </section>
+
+        <div class="validity">
+            VALIDADE DA PROPOSTA: <span contenteditable="true">[10 DIAS]</span>
+        </div>
+
+        <div class="section-title">DADOS DO CLIENTE</div>
+        <!-- Wrapper de rolagem adicionado -->
+        <div class="table-responsive-wrapper">
+            <section class="client-data">
+                <table>
+                    <tr>
+                        <td>Cliente:</td>
+                        <td><span contenteditable="true">[NOME DO CLIENTE]</span></td>
+                        <td>CNPJ/CPF:</td>
+                        <td><span contenteditable="true">[CNPJ/CPF DO CLIENTE]</span></td>
+                    </tr>
+                    <tr>
+                        <td>Endereço:</td>
+                        <td><span contenteditable="true">[ENDEREÇO DO CLIENTE]</span></td>
+                        <td>CEP:</td>
+                        <td><span contenteditable="true">[CEP DO CLIENTE]</span></td>
+                    </tr>
+                    <tr>
+                        <td>Cidade:</td>
+                        <td><span contenteditable="true">[CIDADE DO CLIENTE]</span></td>
+                        <td>Estado:</td>
+                        <td><span contenteditable="true">[ESTADO]</span></td>
+                    </tr>
+                    <tr>
+                        <td>Telefone:</td>
+                        <td><span contenteditable="true">[TELEFONE DO CLIENTE]</span></td>
+                        <td>E-mail:</td>
+                        <td><span contenteditable="true">[E-MAIL DO CLIENTE]</span></td>
+                    </tr>
+                </table>
+            </section>
+        </div>
+
+        <div class="section-title">SERVIÇOS</div>
+        
+        <!-- BOTÕES ADICIONADOS -->
+        <div class="service-controls">
+            <button type="button" onclick="adicionarItem()">Adicionar Item +</button>
+            <button type="button" onclick="removerItem()" class="remove-btn">Remover Item -</button>
+        </div>
+        <!-- FIM DOS BOTÕES -->
+        
+        <!-- Wrapper de rolagem adicionado -->
+        <div class="table-responsive-wrapper">
+            <table class="services-table">
+                <thead>
+                    <tr>
+                        <th>ITEM</th>
+                        <th>NOME</th>
+                        <th>QTD.</th>
+                        <th>VR. UNIT.</th>
+                        <th>SUBTOTAL</th>
+                    </tr>
+                </thead>
+                <!-- ID ADICIONADO AO TBODY -->
+                <tbody id="servicos-tbody">
+                    <tr>
+                        <td>1</td>
+                        <td><span contenteditable="true">[Descrição do Serviço 1, ex: FLN X COSTÃO DO SANTINHO]</span></td>
+                        <td class="text-right"><span contenteditable="true">1,00</span></td>
+                        <td class="text-right"><span contenteditable="true">350,00</span></td>
+                        <td class="text-right"><span contenteditable="true">350,00</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><span contenteditable="true">[Descrição do Serviço 2, ex: COSTÃO DO SANTINHO X FLN]</span></td>
+                        <td class="text-right"><span contenteditable="true">1,00</span></td>
+                        <td class="text-right"><span contenteditable="true">350,00</span></td>
+                        <td class="text-right"><span contenteditable="true">350,00</span></td>
+                    </tr>
+                </tbody>
+                <!-- LINHA TOTAL MOVIDA PARA O TFOOT -->
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="4" class="text-right">TOTAL</td>
+                        <td class="text-right"><span contenteditable="true">700,00</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <div style="font-size: 14px; margin-top: 10px;">
+            <strong>PREVISÃO DE ENTREGA:</strong> <span contenteditable="true">[30/10/2025]</span>
+        </div>
+
+        <section class="summary-section">
+            <div class="totals-summary">
+                <table class="totals-table">
+                    <tr>
+                        <td>SERVIÇOS:</td>
+                        <td class="text-right"><span contenteditable="true">700,00</span></td>
+                    </tr>
+                    <tr class="grand-total">
+                        <td>TOTAL:</td>
+                        <td class="text-right">R$ <span contenteditable="true">700,00</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="payment-details">
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th colspan="4">DADOS DO PAGAMENTO</th>
+                        </tr>
+                        <tr>
+                            <th>VENCIMENTO</th>
+                            <th>VALOR</th>
+                            <th>FORMA DE PAGAMENTO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span contenteditable="true">[29/10/2025]</span></td>
+                            <td><span contenteditable="true">700,00</span></td>
+                            <td><span contenteditable="true">[PIX CNPJ: 12.345.678/0001-99]</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="observations">
+            <div class="section-title">TRANSPORTADORA</div>
+            <p><span contenteditable="true">[TIGUAN 7 LUGARES ou seu veículo]</span></p>
+
+            <div class="section-title">OBSERVAÇÕES</div>
+            <p contenteditable="true">
+                [PAX: 4 PESSOAS]<br>
+                [1-MR. NOME]<br>
+                [2-MRS. NOME]<br>
+                [3-MISS. NOME]<br>
+                [4- MISS. NOME]<br>
+                [BAGAGEM DE MÃO E MOCHILAS]<br>
+                [RETORNO SAINDO DE LOCAL NO DIA XX/XX/XXXX AS XX:XXHRS]
+            </p>
+        </section>
+
+        <section class="terms">
+            <strong>IMPORTANTE:</strong><br>
+            <span contenteditable="true">
+                [Caso haja necessidade de cancelamento, pedimos que nos avise com no mínimo 72 horas de antecedência, caso contrário ou ausência
+                no local combinado podem gerar cobrança total ou parcial do serviço contratado, conforme disponibilidade do veículo e compromisso
+                assumido.]<br>
+                [Não é permitido tomar bebidas alcoólicas dentro da Van devido a regras do Seguro.]
+            </span>
+        </section>
+
+        <footer>
+            <span contenteditable="true">[Sua Empresa - Seu destino, nossa missão.]</span>
+            <div class="signature">
+                Assinatura do cliente
+            </div>
+        </footer>
+
+    </div>
+
+<!-- SCRIPT ADICIONADO PARA FUNCIONALIDADE DOS BOTÕES -->
+<script>
+    function adicionarItem() {
+        // Pega o corpo da tabela de serviços
+        var tbody = document.getElementById('servicos-tbody');
+        
+        // Calcula o novo número do item
+        var itemNumber = tbody.rows.length + 1;
+        
+        // Insere uma nova linha no final do tbody
+        var newRow = tbody.insertRow();
+        
+        // Insere as 5 células
+        var cell1 = newRow.insertCell(0); // Célula ITEM
+        var cell2 = newRow.insertCell(1); // Célula NOME
+        var cell3 = newRow.insertCell(2); // Célula QTD.
+        var cell4 = newRow.insertCell(3); // Célula VR. UNIT.
+        var cell5 = newRow.insertCell(4); // Célula SUBTOTAL
+        
+        // Adiciona o conteúdo e a tag contenteditable
+        // O número do item não é editável
+        cell1.innerHTML = itemNumber; 
+        
+        // As outras células são editáveis e seguem o padrão
+        cell2.innerHTML = '<span contenteditable="true">[Novo Serviço]</span>';
+        
+        cell3.className = 'text-right';
+        cell3.innerHTML = '<span contenteditable="true">1,00</span>';
+        
+        cell4.className = 'text-right';
+        cell4.innerHTML = '<span contenteditable="true">0,00</span>';
+        
+        cell5.className = 'text-right';
+        cell5.innerHTML = '<span contenteditable="true">0,00</span>';
+    }
+
+    function removerItem() {
+        // Pega o corpo da tabela de serviços
+        var tbody = document.getElementById('servicos-tbody');
+        
+        // Verifica se existe pelo menos uma linha para remover
+        if (tbody.rows.length > 0) {
+            // Remove a última linha (-1)
+            tbody.deleteRow(-1);
+        } else {
+            alert("Não há mais itens para remover.");
+        }
+    }
+</script>
+<!-- FIM DO SCRIPT -->
+
+</body>
+</html>
+
